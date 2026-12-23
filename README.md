@@ -1,0 +1,155 @@
+# Lead Price Tracker: LME & SMM
+
+A lightweight, interactive dashboard for tracking London Metal Exchange (LME) lead prices, and the Shanghai Metals Market (SMM) 1# lead ingot price, over time. Displays historical daily and monthly average prices with an intuitive, theme-aware interface.
+
+## Features
+
+- **Interactive Time-Series Chart**: Visualize lead price trends with daily prices and monthly averages
+- **Zoom & Pan Controls**: Scroll to zoom, drag to pan, double-click to reset the view
+- **Monthly Summary Cards**: Quick reference for average prices by month (newest first; the latest 5 are shown, "Show all months" expands the rest grouped by year)
+- **Default range 12M**: the page opens on the last 12 full months plus the current one (ranges start on the 1st of a month); "All" shows the full history
+- **Dark/Light Mode**: Toggle between dark and light themes with persistent UI state
+- **Responsive Design**: Works seamlessly on desktop and mobile devices
+- **Real-Time Updates**: Data is automatically updated via n8n workflow
+
+## Demo
+
+The application displays:
+- Daily lead prices as a blue line chart with area fill
+- Monthly average prices as an orange dashed overlay
+- Summary statistics cards for each month
+- Last data update timestamp
+
+## Tech Stack
+
+- **Frontend**: Vanilla HTML, CSS, and JavaScript
+- **Charts**: [Chart.js](https://www.chartjs.org/) with time-series adapter and zoom plugin
+- **Data Format**: JSON with timestamp and price data
+- **Styling**: CSS variables for theming, responsive grid layout
+
+## Project Structure
+
+```
+.
+├── index.html          # Single-page application
+├── data.json          # Lead price data (updated via n8n)
+├── fav.ico           # Favicon
+└── README.md         # This file
+```
+
+## Data Format
+
+The `data.json` file contains:
+
+```json
+{
+  "updated": "2026-04-24T05:01:09.263Z",
+  "data": [
+    {
+      "timestamp": "2026-10-21T00:00:00.000Z",
+      "lmelead": 0.0,
+      "lmelead_usd": 0.0,
+      "eurusd": 0.0
+    }
+  ]
+}
+```
+
+- `updated`: ISO timestamp of when the data was last refreshed
+- `data`: Array of price entries
+  - `timestamp`: ISO date when the price was recorded
+  - `lmelead`: Lead price in EUR/tonne (cash contract, offer price)
+  - `lmelead_usd`: Lead price in USD/tonne (cash contract, offer price)
+  - `eurusd`: EUR/USD exchange rate (US dollars per euro)
+
+From 19 October 2026 onward, `lmelead_usd` and `eurusd` are the values published by LME. Earlier entries were
+backfilled from the ECB euro reference rate, with `lmelead_usd` = `lmelead` × `eurusd`, so they are close
+estimates rather than LME figures. 19 April 2026 has no rate and is `null` for both.
+
+The page has a toggle to switch the chart between LME EUR, LME USD, EUR/USD and USD/EUR.
+USD/EUR (euros per US dollar) is computed in the page as 1 ÷ `eurusd`.
+
+## SMM data (`smm.json`)
+
+The SMM series live in a separate file, merged with the LME data by date in the page
+(the Shanghai and London calendars differ, so a day can have only one of the two):
+
+```json
+{ "updated": "2026-12-23T11:30:00.000Z",
+  "data": [ { "timestamp": "2026-12-23T00:00:00.000Z",
+              "smmlead_cny": 15525.0, "smmlead_usd": 2318.72, "cnyusd": 0.149354 } ] }
+```
+
+- `smmlead_cny`: SMM 1# lead ingot, yuan/tonne (the price SMM quotes)
+- `smmlead_usd`: the same price in USD/tonne, SMM's own conversion
+- `cnyusd`: US dollars per yuan, `smmlead_usd` / `smmlead_cny`
+
+A price that did not change from the previous day is still a row of its own.
+If `smm.json` is missing the page still works with the LME series only.
+
+## Data Source
+
+Price data is sourced from [lme.com](https://www.lme.com) and, for SMM, from [metal.com](https://www.metal.com/lead) (Shanghai Metals Market), and automatically updated via n8n workflows.
+
+## Getting Started
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd lme
+   ```
+
+2. **Open in browser**
+   - Simply open `index.html` in your web browser
+   - No build process or dependencies required
+
+3. **Local development**
+   - Serve with any HTTP server (Python, Node.js, etc.)
+   - Example: `python -m http.server 8000`
+
+## Usage
+
+- **Zoom**: Scroll your mouse wheel on the chart
+- **Pan**: Click and drag the chart horizontally
+- **Reset**: Double-click the chart to reset zoom and pan
+- **Toggle Theme**: Click the "Light mode" / "Dark mode" button in the header
+
+## Browser Support
+
+Works on modern browsers that support:
+- ES6 JavaScript
+- CSS custom properties (variables)
+- Chart.js and related libraries
+
+## Customization
+
+The application uses CSS variables for theming. To customize colors, edit the CSS variables in the `<style>` section of `index.html`:
+
+```css
+:root {
+  --bg: #f5f5f5;
+  --card-bg: #fff;
+  --text: #222;
+  --text-muted: #666;
+  --grid: #f0f0f0;
+  --shadow: rgba(0,0,0,0.08);
+}
+
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --card-bg: #1e293b;
+  --text: #f1f5f9;
+  /* ... etc ... */
+}
+```
+
+## Updates
+
+Data is automatically refreshed via n8n workflow. The last update timestamp is displayed at the bottom of the chart.
+
+## License
+
+Data sourced from [lme.com](https://www.lme.com) and [metal.com](https://www.metal.com/lead). No licence is granted for the data.
+
+## Author
+
