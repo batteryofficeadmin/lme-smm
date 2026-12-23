@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-23T11:30:00.000Z",
+  "updated": "2026-12-23T12:56:30.323Z",
   "data": [
     {
       "timestamp": "2026-12-22T00:00:00.000Z",
-      "smmlead_cny": 15700.0,
+      "smmlead_cny": 15700,
       "smmlead_usd": 2345.24,
       "cnyusd": 0.14937834394904456
     },
     {
       "timestamp": "2026-12-23T00:00:00.000Z",
-      "smmlead_cny": 15525.0,
+      "smmlead_cny": 15525,
       "smmlead_usd": 2318.72,
       "cnyusd": 0.14935394524959741
     }
