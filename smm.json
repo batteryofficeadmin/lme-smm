@@ -1,41 +1,47 @@
 {
-  "updated": "2026-12-29T11:10:07.651Z",
+  "updated": "2026-12-30T11:10:59.354Z",
   "data": [
     {
       "timestamp": "2026-12-22T00:00:00.000Z",
       "smmlead_cny": 15700,
       "smmlead_usd": 2345.24,
-      "cnyusd": 0.14937834394904456
+      "cnyusd": 0.149378343949045
     },
     {
       "timestamp": "2026-12-23T00:00:00.000Z",
       "smmlead_cny": 15525,
       "smmlead_usd": 2318.72,
-      "cnyusd": 0.14935394524959741
+      "cnyusd": 0.149353945249597
     },
     {
       "timestamp": "2026-12-24T00:00:00.000Z",
       "smmlead_cny": 15500,
       "smmlead_usd": 2315.44,
-      "cnyusd": 0.1493832258064516
+      "cnyusd": 0.149383225806452
     },
     {
       "timestamp": "2026-12-25T00:00:00.000Z",
       "smmlead_cny": 15500,
       "smmlead_usd": 2324.43,
-      "cnyusd": 0.1499632258064516
+      "cnyusd": 0.149963225806452
     },
     {
       "timestamp": "2026-12-28T00:00:00.000Z",
       "smmlead_cny": 15425,
       "smmlead_usd": 2312.49,
-      "cnyusd": 0.14991831442463532
+      "cnyusd": 0.149918314424635
     },
     {
       "timestamp": "2026-12-29T00:00:00.000Z",
       "smmlead_cny": 15475,
       "smmlead_usd": 2319.92,
-      "cnyusd": 0.14991405492730212
+      "cnyusd": 0.149914054927302
+    },
+    {
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "smmlead_cny": 15475,
+      "smmlead_usd": 2323.57,
+      "cnyusd": 0.150149919224556
     }
   ]
 }
